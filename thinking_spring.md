@@ -19,4 +19,4 @@
 * 自动装配（autowiring）    
 * 自动检测（autodiscovery）     
 * 面向注解     
-   （srping 默认禁用注解，需要开启。即在xml中增加配置：<context:annotation-config/>）
+   （srping 默认禁用注解，需要开启。即在xml中增加配置：``<context:annotation-config/>``）
