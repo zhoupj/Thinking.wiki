@@ -8,4 +8,15 @@
 
 ### spring 框架图    
 
-![spring](https://www.ibm.com/developerworks/cn/java/wa-spring1/spring_framework.gif)
+![spring](https://www.ibm.com/developerworks/cn/java/wa-spring1/spring_framework.gif)    
+
+### Spring 学习总结    
+
+#### bean装配    
+* bean 注入，构造器注入，工厂方法创建（factory－method＝‘方法’）    
+* 使用表达式装配 SpEL－－Spring Expression Language    
+* p方式简化注入    
+* 自动装配（autowiring）    
+* 自动检测（autodiscovery）     
+* 面向注解     
+   （srping 默认禁用注解，需要开启。即在xml中增加配置：<context:annotation-config/>）
