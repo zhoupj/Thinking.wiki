@@ -9,3 +9,7 @@ The CommonJS API will fill that gap by defining APIs that handle many common app
 * Desktop GUI-based applications    
 * Hybrid applications (Titanium, Adobe AIR)     
 
+### TODO    搭建一个应用     
+机器： linux                
+技术栈：ngnix node.js thrift java mysql                
+other: react spring netty mina mq        
