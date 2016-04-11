@@ -9,6 +9,11 @@ The CommonJS API will fill that gap by defining APIs that handle many common app
 * Desktop GUI-based applications    
 * Hybrid applications (Titanium, Adobe AIR)     
 
+### NodeJS    
+
+NodeJS 是javascript在服务端的解释器，封装V8引擎，基于C/C++编写，拓展了javascript的应用领域，是CommonJs规范的实现项目。        
+
+
 ### TODO    搭建一个应用     
 机器： linux                
 技术栈：nginx node.js thrift java mysql                
