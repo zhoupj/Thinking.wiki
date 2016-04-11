@@ -1,4 +1,4 @@
-### CommonJS    
+### [CommonJS](http://www.commonjs.org/)    
 
 JavaScript is a powerful object oriented language with some of the fastest dynamic language interpreters around. The official JavaScript specification defines APIs for some objects that are useful for building browser-based applications. However, the spec does not define a standard library that is useful for building a broader range of applications.
 
@@ -7,4 +7,5 @@ The CommonJS API will fill that gap by defining APIs that handle many common app
 Server-side JavaScript applications
 Command line tools
 Desktop GUI-based applications
-Hybrid applications (Titanium, Adobe AIR)
+Hybrid applications (Titanium, Adobe AIR)     
+
