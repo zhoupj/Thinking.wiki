@@ -11,8 +11,16 @@ The CommonJS API will fill that gap by defining APIs that handle many common app
 
 ### NodeJS    
 
-NodeJS 是javascript在服务端的解释器，封装V8引擎，基于C/C++编写，拓展了javascript的应用领域，是CommonJs规范的实现项目。        
+NodeJS 是javascript在服务端的解释器，封装V8引擎，基于C/C++编写，拓展了javascript的应用领域，是CommonJs规范的实现项目。    
+* 事件驱动    
+* NIO            
 
+### Express     
+Express 是一个NodeJs的web应用框架，提供了很多强大特性，帮助快速构建网站。    
+核心特性有：    
+* 可以设置中间件来响应 HTTP 请求     
+* 定义了路由表用于执行不同的 HTTP 请求动作      
+* 可以通过向模板传递参数来动态渲染 HTML 页面      
 
 ### TODO    搭建一个应用     
 机器： linux                
