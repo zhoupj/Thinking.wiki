@@ -12,4 +12,6 @@ The CommonJS API will fill that gap by defining APIs that handle many common app
 ### TODO    搭建一个应用     
 机器： linux                
 技术栈：ngnix node.js thrift java mysql                
-other: react spring netty mina mq        
+other: react spring netty mina mq         
+
+* node.js 和java 通信是一个可以研究的点     
