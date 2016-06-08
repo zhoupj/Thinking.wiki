@@ -183,11 +183,35 @@ function drawPerfect(data){
                   .data(links)
                 .enter().append("line")
 
+    //拖动让点固定==========start
+    var node_drag = d3.behavior.drag()
+        .on("dragstart", dragstart)
+        .on("drag", dragmove)
+        .on("dragend", dragend);
+
+    function dragstart(d, i) {
+        force.stop() // stops the force auto positioning before you start dragging
+    }
+
+    function dragmove(d, i) {
+        d.px += d3.event.dx;
+        d.py += d3.event.dy;
+        d.x += d3.event.dx;
+        d.y += d3.event.dy; 
+        tick(); // this is the key to make it work together with updating both px,py,x,y on d !
+    }
+
+    function dragend(d, i) {
+        d.fixed = true; // of course set the node to fixed so the force doesn't include the node in its auto positioning //stuff
+        tick();
+        force.resume();
+    }
+   //==================end
     var node = svg.selectAll(".node")
                   .data(nodes)
                 .enter().append("g")
                   .attr("class", "node")
-                  .call(force.drag);
+                  .call(node_drag);//force.drag
 
     node
       .append("circle")
