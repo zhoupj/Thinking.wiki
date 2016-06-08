@@ -1,0 +1,241 @@
+## 用d3.js画第一个有向力图    
+
+### html    
+```
+<style>
+.node text {
+   pointer-events : none;
+   font-size : 12px;
+}
+ .node circle {
+  stroke: white;
+  stroke-width: 1.5px;
+  opacity: 1.0;
+}
+
+line {
+  stroke: black;
+  stroke-width: 1.5px;
+  stroke-opacity: 1.0;
+}
+svg { overflow : hidden; }
+</style>
+
+ <div class="tab-pane fade  in" id="example">
+        <div id="canvas">
+             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"></svg>
+       </div>        
+ </div>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.js"></script>
+ <script src="xxxx/graph.js"></script>
+```    
+
+### js脚本 graph.js      
+
+```
+/*
+
+   画出有向图
+
+  数据格式
+  data = {
+          nodes: [
+                  {name: 'a'},
+                  {name: 'b'},
+                  {name: 'c'},
+                  {name: 'd'},
+                  {name: 'e'},
+                  {name: 'f'},
+                  ],
+        links: [
+                  {source: 0,target: 1},
+                  {source: 0,target: 2},
+                  {source: 1,target: 0},
+                  {source: 3,target: 0},
+                  {source: 4,target: 1}
+                ]
+        }
+
+*/
+function drawPerfect(data){
+    var mouseOverFunction = function(d) {
+      var circle = d3.select(this);
+
+          node
+            .transition(500).selectAll("circle")
+              .style("opacity", function(o) {
+                return isConnected(o, d) ? 1.0 : 0.1 ;
+              })
+              .style("fill", function(o) {
+                if (isConnectedAsTarget(o, d) && isConnectedAsSource(o, d) ) {
+                  fillcolor = 'blue';
+                } else if (isConnectedAsSource(o, d)) {
+                  fillcolor = 'red';
+                } else if (isConnectedAsTarget(o, d)) {
+                  fillcolor = 'green';
+                } else if (isEqual(o, d)) {
+                  fillcolor = "hotpink";
+                } else {
+                  fillcolor = '#000';
+                }
+                return fillcolor;
+              });
+
+          link
+            .transition(500)
+              .style("stroke-opacity", function(o) {
+                return o.source === d || o.target === d ? 1 : 0.2;
+              })
+              .transition(500)
+              .attr("marker-end", function(o) {
+                return o.source === d || o.target === d ? "url(#arrowhead2)" : "url(#arrowhead)";
+              });
+
+          circle
+            .transition(500)
+              .attr("r", function(){ return 2* node_radius(d)})
+              .style("fill", 'hotpink')
+              .style("opacity", function(o) {
+                return  0.2 ;
+              })
+
+          // svg.selectAll("marker").selectAll("path").style("opacity",1);   
+    }
+
+    var mouseOutFunction = function() {
+      var circle = d3.select(this);
+
+      node
+        .transition(500);
+
+      link
+        .transition(500);
+
+      circle
+        .transition(500)
+          .attr("r", node_radius);
+      // svg.selectAll("marker").selectAll("path").style("opacity",0.2);   
+    }
+
+    function isConnected(a, b) {
+        return isConnectedAsTarget(a, b) || isConnectedAsSource(a, b) || a.index == b.index;
+    }
+
+    function isConnectedAsSource(a, b) {
+        return linkedByIndex[a.index + "," + b.index];
+    }
+
+    function isConnectedAsTarget(a, b) {
+        return linkedByIndex[b.index + "," + a.index];
+    }
+
+    function isEqual(a, b) {
+        return a.index == b.index;
+    }
+
+    function tick() {
+      link
+        .attr("x1", function(d) { return d.source.x; })
+        .attr("y1", function(d) { return d.source.y; })
+        .attr("x2", function(d) { return d.target.x; })
+        .attr("y2", function(d) { return d.target.y; });
+
+      node
+        .attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+    }
+
+    function node_radius(d) { 
+        if(d.name=="(?)"){
+            return 20;
+        }
+        return 10; 
+    } //Math.pow(40.0 * d.size, 1/3);
+
+    var width = 1000;
+    var height = 600;
+
+    var nodes = data.nodes
+    var links = data.links
+
+    var svg = d3.select("#canvas svg")
+                .attr("width", width)
+                .attr("height", height);
+
+    var force = d3.layout.force()
+                  .nodes(nodes)
+                  .links(links)
+                  .charge(-3000)
+                  .friction(0.6)
+                  .gravity(0.6)
+                  .size([width,height])
+                  .start();
+
+    var linkedByIndex = {};
+    links.forEach(function(d) {
+      linkedByIndex[d.source.index + "," + d.target.index] = true;
+    });
+
+   
+
+    var link = svg.selectAll("line")
+                  .data(links)
+                .enter().append("line")
+
+    var node = svg.selectAll(".node")
+                  .data(nodes)
+                .enter().append("g")
+                  .attr("class", "node")
+                  .call(force.drag);
+
+    node
+      .append("circle")
+      .attr("r", node_radius)
+      .style("opacity", 0.2)
+      .style("fill", function(){
+            if(this.__data__.name=="(?)"){
+                return 'red';
+                return '#000'
+        }
+      })
+      .on("mouseover", mouseOverFunction)
+      .on("mouseout", mouseOutFunction);
+
+
+    node.append("text")
+          .attr("dx", 12)
+          .attr("dy", ".36em")
+          .text(function(d) { return d.name });
+
+    svg
+      .append("marker")
+      .attr("id", "arrowhead")
+      .attr("refX", 6 + 7) // Controls the shift of the arrow head along the path
+      .attr("refY", 2)
+      .attr("markerWidth", 6)
+      .attr("markerHeight", 4)
+      .attr("orient", "auto")
+      .append("path")
+        .attr("d", "M 0,0 V 4 L6,2 Z")
+        .style("opacity", 0.2)
+
+    svg
+      .append("marker")
+      .attr("id", "arrowhead2")
+      .attr("refX", 6 + 7) // Controls the shift of the arrow head along the path
+      .attr("refY", 2)
+      .attr("markerWidth", 6)
+      .attr("markerHeight", 4)
+      .attr("orient", "auto")
+      .append("path")
+        .attr("d", "M 0,0 V 4 L6,2 Z")
+        .style("opacity", 1)
+     
+
+    link
+      .attr("marker-end", "url(#arrowhead)")
+      .style("stroke-opacity", 0.2)
+
+    force
+      .on("tick",tick);
+}
+```
