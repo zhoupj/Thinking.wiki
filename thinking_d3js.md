@@ -89,6 +89,8 @@ function drawPerfect(data){
               .transition(500)
               .attr("marker-end", function(o) {
                 return o.source === d || o.target === d ? "url(#arrowhead2)" : "url(#arrowhead)";
+              }).style("stroke-width", function(o) {
+                return o.source === d || o.target === d ? "2.5px" : "1.5px";
               });
 
           circle
