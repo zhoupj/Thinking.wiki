@@ -240,4 +240,4 @@ function drawPerfect(data){
 }
 ```     
 ###  效果     
-file:///Users/zhoupj/Library/Containers/com.taobao.aliwangwang/Data/Library/Application%20Support/AliWangwang/v3/profiles/cntaobao怀让/images/2c/2c8d000b1bd9c7a8ce96ea2746cef820.png
+![效果图](file:///Users/zhoupj/Library/Containers/com.taobao.aliwangwang/Data/Library/Application%20Support/AliWangwang/v3/profiles/cntaobao怀让/images/2c/2c8d000b1bd9c7a8ce96ea2746cef820.png)
