@@ -240,4 +240,4 @@ function drawPerfect(data){
 }
 ```     
 ###  效果     
-![效果图](file:///Users/zhoupj/Library/Containers/com.taobao.aliwangwang/Data/Library/Application%20Support/AliWangwang/v3/profiles/cntaobao怀让/images/2c/2c8d000b1bd9c7a8ce96ea2746cef820.png)
+![dsjs有向力图](https://cloud.githubusercontent.com/assets/3953382/15886458/d9172554-2d8f-11e6-998c-b3d047b6c619.png)
