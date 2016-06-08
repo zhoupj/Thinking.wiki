@@ -265,5 +265,9 @@ function drawPerfect(data){
       .on("tick",tick);
 }
 ```     
-###  效果     
-![dsjs有向力图](https://cloud.githubusercontent.com/assets/3953382/15886458/d9172554-2d8f-11e6-998c-b3d047b6c619.png)
+###  效果      
+* 支持邻居节点高亮显示    
+* 支持方向    
+* 支持关系不同颜色高亮     
+* 支持拖动并固定到具体位置      
+![dsjs有向力图](https://cloud.githubusercontent.com/assets/3953382/15887575/90baa460-2d95-11e6-94e5-b0cb6a9fac3d.png)
