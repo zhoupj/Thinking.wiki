@@ -359,8 +359,8 @@ function random_color() {
 ```     
 ###  效果      
 * 支持邻居节点高亮显示    
-* 支持淡季时显示下游关系     
+* 支持单击时显示下游关系     
 * 支持方向    
-* 支持关系不同颜色高亮     
+* 支持不同关系（上游，下游，自己）不同颜色高亮     
 * 支持拖动并固定到具体位置      
 ![dsjs有向力图](https://cloud.githubusercontent.com/assets/3953382/15887575/90baa460-2d95-11e6-94e5-b0cb6a9fac3d.png)
