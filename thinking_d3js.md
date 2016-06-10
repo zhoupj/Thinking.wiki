@@ -37,6 +37,7 @@ svg { overflow : hidden; }
 
    画出有向图
 
+
   数据格式
   data = {
           nodes: [
@@ -57,10 +58,60 @@ svg { overflow : hidden; }
         }
 
 */
-function drawPerfect(data){
+function drawPerfect(data,fistNodeName){
+
+
+   var clickNextWayFunction=function(d){
+
+        var circle = d3.select(this);
+        
+         map=new Map();
+         deepTravser(data.links,d.index,map,new Array());
+       
+
+
+          node.transition(500).selectAll("circle")
+              .style("opacity", function(o) {
+                return map.get(o.name)!=null? 1.0 : 0.1 ;
+              })
+              .style("fill", function(o) {
+                if (map.get(o.name)!=null) {
+                  fillcolor = 'green';
+                } else {
+                  fillcolor = '#000';
+                }
+                return fillcolor;
+              });
+
+
+          link
+            .transition(500)
+              .style("stroke-opacity", function(o) {
+                return map.get(o.source.name)!=null? 1 : 0.2;
+              })
+              .transition(500)
+              .attr("marker-end", function(o) {
+                return map.get(o.source.name)!=null? "url(#arrowhead2)" : "url(#arrowhead)";
+              }).style("stroke-width", function(o) {
+                return map.get(o.source.name)!=null? "2.5px" : "1.5px";
+              })
+
+          circle
+            .transition(500)
+              .attr("r", function(){ return 2* node_radius(d)})
+              .style("fill", 'hotpink')
+              .style("opacity", function(o) {
+                return  0.2 ;
+              })
+
+   }
+
+   
+
+
     var mouseOverFunction = function(d) {
       var circle = d3.select(this);
-
+       
           node
             .transition(500).selectAll("circle")
               .style("opacity", function(o) {
@@ -91,7 +142,7 @@ function drawPerfect(data){
                 return o.source === d || o.target === d ? "url(#arrowhead2)" : "url(#arrowhead)";
               }).style("stroke-width", function(o) {
                 return o.source === d || o.target === d ? "2.5px" : "1.5px";
-              });
+              })
 
           circle
             .transition(500)
@@ -108,13 +159,13 @@ function drawPerfect(data){
       var circle = d3.select(this);
 
       node
-        .transition(500);
+        .transition(100);
 
       link
-        .transition(500);
+        .transition(100);
 
       circle
-        .transition(500)
+        .transition(100)
           .attr("r", node_radius);
       // svg.selectAll("marker").selectAll("path").style("opacity",0.2);   
     }
@@ -129,6 +180,17 @@ function drawPerfect(data){
 
     function isConnectedAsTarget(a, b) {
         return linkedByIndex[b.index + "," + a.index];
+    }
+
+    function isConnectedAsArrayTarget(a, arr) {
+        var i=0;
+        for(;i<arr.length;i++){
+            if(linkedByIndex[arr[i].index+","+a.index]){
+                return true;
+            }
+        }
+        return false;
+        
     }
 
     function isEqual(a, b) {
@@ -147,7 +209,7 @@ function drawPerfect(data){
     }
 
     function node_radius(d) { 
-        if(d.name=="(?)"){
+        if(d.name==fistNodeName){
             return 20;
         }
         return 10; 
@@ -173,6 +235,7 @@ function drawPerfect(data){
                   .start();
 
     var linkedByIndex = {};
+
     links.forEach(function(d) {
       linkedByIndex[d.source.index + "," + d.target.index] = true;
     });
@@ -182,6 +245,9 @@ function drawPerfect(data){
     var link = svg.selectAll("line")
                   .data(links)
                 .enter().append("line")
+                .on("mousedown",function(){
+                   //可以写逻辑
+                })
 
     //拖动让点固定==========start
     var node_drag = d3.behavior.drag()
@@ -202,7 +268,7 @@ function drawPerfect(data){
     }
 
     function dragend(d, i) {
-        d.fixed = true; // of course set the node to fixed so the force doesn't include the node in its auto positioning //stuff
+        d.fixed = true; // of course set the node to fixed so the force doesn't include the node in its auto positioning stuff
         tick();
         force.resume();
     }
@@ -224,7 +290,8 @@ function drawPerfect(data){
         }
       })
       .on("mouseover", mouseOverFunction)
-      .on("mouseout", mouseOutFunction);
+      .on("mouseout", mouseOutFunction)
+      .on("click",clickNextWayFunction);
 
 
     node.append("text")
@@ -263,10 +330,36 @@ function drawPerfect(data){
 
     force
       .on("tick",tick);
+}    
+function deepTravser(links,sourceIdx,map,visit){
+    
+    var i=0;
+    for(;i<links.length;i++){
+        if(links[i].source.index==sourceIdx && visit[i]!=true){
+            //console.log(links[i].source.name+"->"+links[i].target.name);
+              visit[i]=true;
+              map.put(links[i].source.name,links[i]);
+              map.put(links[i].target.name,links[i]);
+              deepTravser(links,links[i].target.index,map,visit)
+        }
+    }
+}
+
+
+//没有使用＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝
+//返回随机颜色代码
+function random_color() {
+    var letters = '0123456789ABCDEF'.split('');
+    var color = '#';
+    for (var i = 0; i < 6; i++ ) {
+        color += letters[Math.round(Math.random() * 15)];
+    }
+    return color;
 }
 ```     
 ###  效果      
 * 支持邻居节点高亮显示    
+* 支持淡季时显示下游关系     
 * 支持方向    
 * 支持关系不同颜色高亮     
 * 支持拖动并固定到具体位置      
