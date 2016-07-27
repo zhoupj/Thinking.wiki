@@ -12,3 +12,5 @@ Java内存模型中的八条可保证happen—before的规则，它们无需任�
 ```
 * http://ifeve.com/easy-happens-before/
 * http://blog.csdn.net/ns_code/article/details/17348313
+### volatile、false-share    
+* http://www.cnblogs.com/pingyuyue/archive/2012/02/20/2360596.html
