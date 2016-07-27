@@ -11,6 +11,6 @@ Java内存模型中的八条可保证happen—before的规则，它们无需任�
     8、传递性：如果操作A happen—before操作B，操作B happen—before操作C，那么可以得出A happen—before操作C。 
 ```
 * http://ifeve.com/easy-happens-before/
-* http://blog.csdn.net/ns_code/article/details/17348313
-### volatile、false-share    
+* http://blog.csdn.net/ns_code/article/details/17348313         
+### volatile、false-share、Disruptor            
 * http://www.cnblogs.com/pingyuyue/archive/2012/02/20/2360596.html
