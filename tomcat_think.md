@@ -35,7 +35,8 @@ TOMCAT有两个典型的Connector，一个直接侦听来自browser的http请求
 Coyote Http/1.1 Connector 在端口8080处侦听来自客户browser的http请求
 Coyote JK2 Connector 在端口8009处侦听来自其它WebServer(Apache)的servlet/jsp代理请求     
 
-* 1.4 - Engine           
+* 1.4 - Engine       
+         
 The Engine element representsthe entire request processing machinery associated with a particular Service
 It receives and processes all requests from o­ne or more Connectors
 and returns the completed response to the Connector for ultimate transmissionback to the client
