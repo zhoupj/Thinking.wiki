@@ -50,7 +50,7 @@ Context在创建的时候将根据配置文件$CATALINA_HOME/conf/web.xml和$WEB
 当Context获得请求时，将在自己的映射表(mappingtable)中寻找相匹配的Servlet类
 如果找到，则执行该类，获得请求的回应，并返回
 
-Tomcat Server处理一个http请求的过程         
+##### Tomcat Server处理一个http请求的过程         
 假设来自客户的请求为：         
 http://localhost:8080/wsota/wsota_index.jsp          
 1) 请求被发送到本机端口8080，被在那里侦听的CoyoteHTTP/1.1 Connector获得         
