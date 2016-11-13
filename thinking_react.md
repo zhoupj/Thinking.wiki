@@ -31,4 +31,7 @@ Express 是一个NodeJs的web应用框架，提供了很多强大特性，帮助
 技术栈：nginx node.js thrift java mysql                
 other: react spring netty mina mq         
 
-* node.js 和java 通信是一个可以研究的点     
+* node.js 和java 通信是一个可以研究的点        
+
+### [React](https://facebook.github.io/react/tutorial/tutorial.html#what-is-react)
+
