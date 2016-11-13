@@ -35,3 +35,8 @@ other: react spring netty mina mq
 
 ### [React](https://facebook.github.io/react/tutorial/tutorial.html#what-is-react)
 
+* 数据驱动    
+
+### Redux   
+
+* http://cn.redux.js.org/docs/introduction/PriorArt.html
