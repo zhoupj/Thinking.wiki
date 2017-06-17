@@ -12,13 +12,13 @@ matplotlib (2.0.0)    //画图
 numexpr (2.6.2)      
 numpy (1.12.1) //重要  ，数组，矩阵         
 packaging (16.8)      
-pandas (0.20.2)  //重要  时间序列，用于金融数据分析        
+pandas (0.20.2)  //重要  时间序列，侧重于金融数据分析        
 pip (9.0.1)      
 pyparsing (2.2.0)      
 python-dateutil (2.6.0)
 pytz (2016.10)      
 scikit-learn (0.18.1)      
-scipy (0.19.0)     //重要，操作文件         
+scipy (0.19.0)     //重要，数值科学计算             
 setuptools (33.1.1)      
 six (1.10.0)      
 subprocess32 (3.2.7)      
