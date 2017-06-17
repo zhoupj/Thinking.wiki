@@ -1,5 +1,5 @@
 ### 环境
-* 安装python   
+* 安装python   （mac或linux环境更好）
 * 安装pip（python管理工具)   
 * 通过pip 安装其他python库，如下      
 appdirs (1.4.3)    
