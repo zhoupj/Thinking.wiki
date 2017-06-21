@@ -27,7 +27,7 @@ wheel (0.26.0)
 ### 常见问题    
 * matplotlib 画图显示中文乱码 http://blog.csdn.net/dgatiger/article/details/50414549        
 * pythen 文件中中文导致编译不过        
-write the flowing code in the head of python file
+write the following code in the head of python file
 ```
 # -*- coding: utf-8 -*-
 ```
