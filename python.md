@@ -22,4 +22,8 @@ scipy (0.19.0)     //重要，数值科学计算
 setuptools (33.1.1)      
 six (1.10.0)      
 subprocess32 (3.2.7)      
-wheel (0.26.0)      
+wheel (0.26.0)    
+
+### 常见问题    
+* matplotlib 中文乱码 http://blog.csdn.net/dgatiger/article/details/50414549        
+* 
