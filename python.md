@@ -31,3 +31,6 @@ write the following code in the head of python file
 ```
 # -*- coding: utf-8 -*-
 ```
+
+### 量化研究python 需要的库    
+* https://www.zhihu.com/question/33555640
