@@ -17,3 +17,9 @@
 
 ### 整洁代码      
 * lombok 避免冗余代码，如频繁的getter,setter   
+
+### 中间件 
+* hadoop  大数据处理 
+* spark   实时计算
+* kafka   消息队列
+* zookeeper   
