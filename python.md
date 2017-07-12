@@ -34,3 +34,6 @@ write the following code in the head of python file
 
 ### 量化研究python 需要的库    
 * https://www.zhihu.com/question/33555640
+
+### 量化研究   
+* https://wizardforcel.gitbooks.io/python-quant-uqer/content/86.html
