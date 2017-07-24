@@ -9,3 +9,7 @@
   
 
 来自http://www.1point3acres.com/bbs/thread-130982-1-1.html   
+
+##  他人经验   
+
+* http://xiaohanyu.me/posts/2017-05-20-facebook-interview/
