@@ -23,3 +23,6 @@
 * spark   实时计算
 * kafka   消息队列
 * zookeeper   
+
+### DDD
+http://blog.csdn.net/zuocx/article/details/44411269
